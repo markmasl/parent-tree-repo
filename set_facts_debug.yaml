@@ -1,0 +1,29 @@
+---
+- name: Prepare env
+  hosts: localhost
+  gather_facts: true
+  pre_tasks:
+    - name: copy vars
+      ansible.builtin.copy:
+        src: vars/    # note the '/' <-- !!!
+        dest: ./
+  tasks:
+
+    - name: Set custom facts
+      set_fact:
+        maintenance_mode: false
+
+    - name: "Debug: show application name"
+      debug:
+        msg: "Application name is: {{ app_name }}"
+
+    - name: "Debug: show full facts in structured output"
+      debug:
+        var: app_version
+
+    - name: "Debug: maintenance mode status"
+      debug:
+        msg: >
+          Maintenance mode is {{
+            'enabled' if maintenance_mode | bool else 'disabled'
+          }}
